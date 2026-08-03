@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Strong Rutina · Elena</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#17181C;
+    --paper:#ECEBE6;
+    --card:#FFFFFF;
+    --accent:#FF3B24;
+    --accent-deep:#D42A17;
+    --done:#128057;
+    --done-soft:#E4F1EA;
+    --muted:#7B7C76;
+    --line:rgba(23,24,28,.10);
+    --line-strong:rgba(23,24,28,.18);
+    --shadow:0 1px 0 rgba(23,24,28,.05), 0 8px 24px -18px rgba(23,24,28,.5);
+    --radius:14px;
+    --maxw:640px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Inter",system-ui,sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:96px;
+  }
+  h1,h2,h3{margin:0}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 16px}
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:30;
+    background:var(--ink);color:#fff;
+    border-bottom:3px solid var(--accent);
+  }
+  .topbar__in{
+    max-width:var(--maxw);margin:0 auto;padding:12px 16px;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+  }
+  .brand{display:flex;flex-direction:column;line-height:1}
+  .brand__mark{
+    font-family:"Anton",sans-serif;font-size:22px;letter-spacing:.08em;
+    text-transform:uppercase;
+  }
+  .brand__mark b{color:var(--accent);font-weight:400}
+  .brand__sub{
+    font-family:"Barlow Condensed",sans-serif;font-weight:600;
+    font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:rgba(255,255,255,.62);margin-top:5px;
+  }
+  .notes-btn{
+    font-family:"Barlow Condensed",sans-serif;font-weight:700;
+    font-size:13px;letter-spacing:.08em;text-transform:uppercase;
+    color:#fff;border:1.5px solid rgba(255,255,255,.35);
+    padding:8px 12px;border-radius:999px;white-space:nowrap;
+    transition:background .15s,border-color .15s;
+  }
+  .notes-btn:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.6)}
+
+  /* ---------- Day selector (bib numbers) ---------- */
+  .days{display:flex;gap:10px;padding:18px 0 6px}
+  .day-tab{
+    flex:1;background:var(--card);border:1.5px solid var(--line);
+    border-radius:12px;padding:12px 8px 10px;text-align:center;
+    transition:transform .12s,border-color .15s,background .15s;
+    box-shadow:var(--shadow);
+  }
+  .day-tab:hover{border-color:var(--line-strong)}
+  .day-tab:active{transform:translateY(1px)}
+  .day-tab__n{
+    font-family:"Anton",sans-serif;font-size:34px;line-height:.9;
+    letter-spacing:.02em;color:var(--ink);
+  }
+  .day-tab__l{
+    display:block;margin-top:6px;
+    font-family:"Barlow Condensed",sans-serif;font-weight:600;
+    font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+  }
+  .day-tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent)}
+  .day-tab[aria-selected="true"] .day-tab__n{color:#fff}
+  .day-tab[aria-selected="true"] .day-tab__l{color:rgba(255,255,255,.85)}
+  .day-tab__done{
+    display:inline-block;margin-top:4px;height:14px;
+    font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:11px;
+    letter-spacing:.06em;color:var(--done);
+  }
+  .day-tab[aria-selected="true"] .day-tab__done{color:#fff}
+
+  /* ---------- Hero / day meta ---------- */
+  .hero{padding:14px 0 4px}
+  .hero__eyebrow{
+    font-family:"Barlow Condensed",sans-serif;font-weight:700;
+    font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);
+  }
+  .hero__title{
+    font-family:"Anton",sans-serif;font-size:clamp(30px,9vw,44px);
+    line-height:.95;letter-spacing:.01em;text-transform:uppercase;margin-top:4px;
+  }
+  .hero__focus{color:var(--muted);font-size:14px;margin-top:8px;max-width:44ch}
+
+  .progress{margin:16px 0 4px}
+  .progress__row{
+    display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:8px;
+  }
+  .progress__count{
+    font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:15px;
+    letter-spacing:.06em;text-transform:uppercase;
+  }
+  .progress__count b{font-size:19px;color:var(--accent)}
+  .reset-btn{
+    font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:12.5px;
+    letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+    border-bottom:1.5px solid transparent;padding:0 0 1px;
+  }
+  .reset-btn:hover{color:var(--ink);border-color:var(--line-strong)}
+  .bar{height:9px;border-radius:999px;background:#dcdbd4;overflow:hidden}
+  .bar__fill{height:100%;width:0;background:var(--accent);border-radius:999px;transition:width .35s ease}
+  .bar__fill.is-full{background:var(--done)}
+
+  .rest-note{
+    display:flex;align-items:center;gap:8px;margin:14px 0 2px;
+    font-size:12.5px;color:var(--muted);
+  }
+  .rest-note b{color:var(--ink)}
+  .dot{width:5px;height:5px;border-radius:50%;background:var(--accent);flex:none}
+
+  /* ---------- Blocks ---------- */
+  .block{margin-top:26px}
+  .block__head{
+    display:flex;align-items:center;gap:10px;
+    padding-bottom:10px;margin-bottom:12px;border-bottom:2px solid var(--ink);
+  }
+  .block__idx{
+    font-family:"Anton",sans-serif;font-size:15px;color:#fff;background:var(--ink);
+    width:26px;height:26px;border-radius:7px;display:grid;place-items:center;flex:none;
+  }
+  .block__title{
+    font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:19px;
+    letter-spacing:.06em;text-transform:uppercase;
+  }
+  .block__meta{
+    margin-left:auto;font-family:"Barlow Condensed",sans-serif;font-weight:600;
+    font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  }
+
+  /* ---------- Exercise card ---------- */
+  .ex{
+    background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);margin-bottom:10px;overflow:hidden;
+    transition:border-color .15s,background .15s;
+  }
+  .ex.is-done{background:var(--done-soft);border-color:rgba(18,128,87,.28)}
+  .ex__top{display:flex;align-items:flex-start;gap:12px;padding:14px}
+  .check{
+    flex:none;width:30px;height:30px;margin-top:1px;border-radius:9px;
+    border:2px solid var(--line-strong);background:#fff;
+    display:grid;place-items:center;transition:background .15s,border-color .15s;
+  }
+  .check svg{width:17px;height:17px;stroke:#fff;stroke-width:3.2;fill:none;
+    stroke-linecap:round;stroke-linejoin:round;
+    stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .2s ease}
+  .ex.is-done .check{background:var(--done);border-color:var(--done)}
+  .ex.is-done .check svg{stroke-dashoffset:0}
+  .ex__body{flex:1;min-width:0}
+  .ex__name{
+    font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:19px;
+    line-height:1.1;letter-spacing:.01em;color:var(--ink);
+  }
+  .ex.is-done .ex__name{color:#4c6b5c}
+  .ex__tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+  .stat{
+    font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:14px;
+    letter-spacing:.04em;color:#fff;background:var(--accent);
+    padding:3px 9px;border-radius:7px;white-space:nowrap;
+  }
+  .ex.is-done .stat{background:var(--done)}
+  .ref{
+    font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:12px;
+    letter-spacing:.05em;color:var(--muted);border:1.2px solid var(--line-strong);
+    padding:2px 7px;border-radius:999px;
+  }
+  .tip-btn{
+    margin-top:11px;display:inline-flex;align-items:center;gap:6px;
+    font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:12.5px;
+    letter-spacing:.08em;text-transform:uppercase;color:var(--accent-deep);
+  }
+  .tip-btn .chev{transition:transform .2s}
+  .tip-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+  .tip{
+    display:none;padding:0 14px 15px 56px;font-size:14px;color:#43443f;
+  }
+  .tip.is-open{display:block}
+  .tip p{margin:0}
+  .tip p + p{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line-strong)}
+
+  /* ---------- Coach notes drawer ---------- */
+  .scrim{
+    position:fixed;inset:0;background:rgba(23,24,28,.5);opacity:0;visibility:hidden;
+    transition:opacity .2s;z-index:40;
+  }
+  .scrim.is-open{opacity:1;visibility:visible}
+  .drawer{
+    position:fixed;top:0;right:0;bottom:0;width:min(440px,92vw);
+    background:var(--paper);z-index:50;transform:translateX(100%);
+    transition:transform .28s cubic-bezier(.2,.7,.2,1);
+    display:flex;flex-direction:column;box-shadow:-20px 0 50px -30px rgba(0,0,0,.6);
+  }
+  .drawer.is-open{transform:translateX(0)}
+  .drawer__head{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px;background:var(--ink);color:#fff;flex:none;
+  }
+  .drawer__head h2{
+    font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:19px;
+    letter-spacing:.08em;text-transform:uppercase;
+  }
+  .x-btn{
+    width:34px;height:34px;border-radius:9px;border:1.5px solid rgba(255,255,255,.3);
+    color:#fff;font-size:20px;line-height:1;display:grid;place-items:center;
+  }
+  .x-btn:hover{background:rgba(255,255,255,.12)}
+  .drawer__body{padding:16px;overflow-y:auto}
+  .welcome{
+    background:var(--accent);color:#fff;border-radius:12px;padding:15px 16px;margin-bottom:16px;
+  }
+  .welcome p{margin:0;font-size:14px}
+  .welcome p + p{margin-top:9px}
+  .note{
+    background:var(--card);border:1.5px solid var(--line);border-radius:11px;
+    padding:12px 13px;margin-bottom:9px;font-size:13.5px;display:flex;gap:11px;
+  }
+  .note__tag{
+    flex:none;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:11px;
+    letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--ink);
+    padding:3px 7px;border-radius:6px;height:fit-content;min-width:64px;text-align:center;
+  }
+  .note--key .note__tag{background:var(--accent)}
+  .note p{margin:0}
+
+  /* ---------- Rest timer ---------- */
+  .fab{
+    position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));
+    z-index:35;background:var(--ink);color:#fff;
+    font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:15px;
+    letter-spacing:.08em;text-transform:uppercase;
+    padding:13px 22px;border-radius:999px;display:flex;align-items:center;gap:9px;
+    box-shadow:0 10px 30px -10px rgba(23,24,28,.7);
+    transition:transform .12s;
+  }
+  .fab:hover{transform:translateX(-50%) translateY(-2px)}
+  .fab .fab__dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+
+  .timer{
+    position:fixed;left:50%;transform:translateX(-50%) translateY(20px);
+    bottom:calc(18px + env(safe-area-inset-bottom));z-index:45;
+    width:min(340px,92vw);background:var(--card);border-radius:18px;
+    box-shadow:0 24px 60px -18px rgba(23,24,28,.65);border:1.5px solid var(--line);
+    padding:18px;opacity:0;visibility:hidden;transition:opacity .18s,transform .18s;
+  }
+  .timer.is-open{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+  .timer__head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .timer__head h3{
+    font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:16px;
+    letter-spacing:.08em;text-transform:uppercase;
+  }
+  .timer__time{
+    font-family:"Anton",sans-serif;font-size:58px;text-align:center;line-height:1;
+    letter-spacing:.02em;margin:4px 0 12px;font-variant-numeric:tabular-nums;
+  }
+  .timer__time.is-alarm{color:var(--accent)}
+  .presets{display:flex;gap:8px;margin-bottom:12px}
+  .preset{
+    flex:1;border:1.5px solid var(--line-strong);border-radius:10px;padding:9px 0;
+    font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:14px;
+    letter-spacing:.04em;text-transform:uppercase;transition:background .12s,border-color .12s,color .12s;
+  }
+  .preset[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .timer__ctrls{display:flex;gap:8px}
+  .tbtn{
+    flex:1;border-radius:10px;padding:12px 0;
+    font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:15px;
+    letter-spacing:.08em;text-transform:uppercase;transition:filter .12s,background .12s;
+  }
+  .tbtn--go{background:var(--accent);color:#fff}
+  .tbtn--go:hover{background:var(--accent-deep)}
+  .tbtn--ghost{background:#eceae4;color:var(--ink)}
+  .tbtn--ghost:hover{background:#e2e0d9}
+
+  .foot{
+    text-align:center;padding:30px 16px 8px;color:var(--muted);font-size:12px;
+    font-family:"Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;animation:none !important}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar__in">
+    <div class="brand">
+      <span class="brand__mark">STRONG<b>.</b></span>
+      <span class="brand__sub">Team Strong · Rutina de Elena</span>
+    </div>
+    <button class="notes-btn" id="openNotes">Notas del coach</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="days" id="dayTabs" role="tablist" aria-label="Días de entrenamiento"></nav>
+
+  <section class="hero" aria-live="polite">
+    <p class="hero__eyebrow" id="heroEyebrow">Full body · Mes 1</p>
+    <h1 class="hero__title" id="heroTitle">Día 1</h1>
+    <p class="hero__focus">Acondicionar todo el cuerpo, reeducar posturas y afianzar la zona media. Trabajá lento y sentí la contracción.</p>
+
+    <div class="progress">
+      <div class="progress__row">
+        <span class="progress__count" id="progressCount"><b>0</b>/0 hechos</span>
+        <button class="reset-btn" id="resetDay">Reiniciar día</button>
+      </div>
+      <div class="bar"><div class="bar__fill" id="barFill"></div></div>
+    </div>
+
+    <p class="rest-note"><span class="dot"></span> Descanso entre series y ejercicios: <b>1'30''&nbsp;a&nbsp;2'</b> máx. Usá el temporizador de abajo.</p>
+  </section>
+
+  <div id="dayContent"></div>
+
+  <p class="foot">Trabajá despacio · Respirá · Hidratate con agua mineral</p>
+</main>
+
+<!-- Coach notes -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Notas del coach">
+  <div class="drawer__head">
+    <h2>Notas del coach</h2>
+    <button class="x-btn" id="closeNotes" aria-label="Cerrar">✕</button>
+  </div>
+  <div class="drawer__body" id="notesBody"></div>
+</aside>
+
+<!-- Rest timer -->
+<button class="fab" id="fabTimer" aria-haspopup="dialog"><span class="fab__dot"></span> Descanso</button>
+<div class="timer" id="timer" role="dialog" aria-label="Temporizador de descanso">
+  <div class="timer__head">
+    <h3>Descanso</h3>
+    <button class="x-btn" id="closeTimer" aria-label="Cerrar" style="border-color:var(--line-strong);color:var(--ink)">✕</button>
+  </div>
+  <div class="timer__time" id="timerTime">1:30</div>
+  <div class="presets">
+    <button class="preset" data-secs="90" aria-pressed="true">1:30</button>
+    <button class="preset" data-secs="120" aria-pressed="false">2:00</button>
+  </div>
+  <div class="timer__ctrls">
+    <button class="tbtn tbtn--go" id="timerToggle">Iniciar</button>
+    <button class="tbtn tbtn--ghost" id="timerReset">Reiniciar</button>
+  </div>
+</div>
+
+<script>
+/* ---------- Datos de la rutina (desde la planilla "Strong Rutina") ---------- */
+const COACH = {
+  welcome: [
+    "Elena, ¡bienvenida al Team Strong! Esperamos ayudarte a que te sientas plena y adquieras conocimientos útiles para seguir construyendo hábitos saludables.",
+    "Es clave entender el porqué de lo que hacemos. Date tiempo para la adaptación: las primeras 2 semanas están para conocernos y afianzar las técnicas. ¡Buen comienzo!"
+  ],
+  notes: [
+    { tag:"Técnica", key:true, text:"Mentalizate en generar contracción muscular. Trabajá lento, sentí lo que hacés. De a poco vamos aumentando la intensidad, hay tiempo." },
+    { tag:"Descanso", key:true, text:"Entre ejercicios y entre series que no exceda de 1'30'' a 2' máximo, por ahora." },
+    { tag:"Superseries", key:true, text:"Cuando los ejercicios están sombreados son superseries: hago el primero, después el segundo y recién ahí descanso." },
+    { tag:"Respiración", key:true, text:"Tomá aire, realizá el ejercicio y largalo cuando estás casi terminando la contracción. Ya vamos a hablar más de esto." },
+    { tag:"Frecuencia", text:"Entrenás un día y descansás el otro. Los días que no hacés musculación, hacés MT." },
+    { tag:"Hidratación", text:"Hidratate antes, durante y después de entrenar con agua mineral." },
+    { tag:"Elongación", text:"Momentos óptimos: después de bañarte o antes de acostarte. Ayudás a que los músculos se relajen y descanses pleno." },
+    { tag:"Objetivo", text:"Este mes: acondicionar todo el cuerpo, reeducar posturas y afianzar la zona media. Dedicale a full a los empujes de ombligo. Buscamos masa muscular funcional que ayude a reducir el tejido graso." },
+    { tag:"Estructura", text:"Full body + cardio. Después vamos dividiendo según cómo veamos tu cuerpo y cómo te sientas." },
+    { tag:"Consultas", text:"Estamos a tu disposición para lo que necesites, no dudes en consultar." }
+  ]
+};
+
+const DAYS = [
+  {
+    id:"d1", label:"Día 1",
+    focus:"Acondicionar todo el cuerpo, reeducar posturas y afianzar la zona media. Trabajá lento y sentí la contracción.",
+    blocks:[
+      { key:"cal", title:"Entrada en calor", exercises:[
+        { ref:"30", name:"Nados", stat:"3x10", tips:["Pensá que te aprietan con un dedo en la columna y con tus escápulas debés presionarlo."] },
+        { ref:"4", name:"Bicho Muerto", stat:"2x12", tips:["Busco que el ombligo empuje tu zona lumbar. Extendé brazo y pierna sin levantar el suelo pélvico, hasta antes de que se arquee la espalda."] }
+      ]},
+      { key:"work", title:"Trabajo del día", meta:"Full body", exercises:[
+        { ref:"136", name:"Buenos días", stat:"3x10", tips:["Manos tras la nuca. Concentrate en que los glúteos estén contraídos todo el recorrido, sin perder tensión. Trabajá despacio."] },
+        { ref:"146", name:"Sentadilla trasera", stat:"3x10", tips:["Abdomen bien firme, torso derecho y cabeza alineada."] },
+        { ref:"70", name:"Apertura plana", stat:"3x8", tips:[] },
+        { ref:"86", name:"Serrucho", stat:"3x10 c/lado", tips:[] },
+        { ref:"133", name:"Abducción lateral acostado", stat:"3x15 c/lado", tips:["Con tobilleras. Sostené 1 seg arriba antes de descender la pierna. Con ambas piernas formá una “>”: no te pases de esa extensión aunque la cadera lo permita, o perdés contracción en los glúteos."] },
+        { ref:"164", name:"Extensión de cuádriceps en camilla delantera", stat:"3x12", tips:[] },
+        { ref:"95", name:"Press Militar (mancuernas)", stat:"3x8", tips:["Hacelo parada, buscando simetría con ambos brazos y el torso alineado."] }
+      ]},
+      { key:"aero", title:"Aeróbico", exercises:[
+        { name:"Continuo — elíptico o bici", stat:"20'", tips:["A un ritmo que te permita cumplir el tiempo estipulado. Podés alternar la inclinación o empezar en plano horizontal."] }
+      ]},
+      { key:"elong", title:"Elongación", exercises:[
+        { name:"Elongación", stat:"10'", tips:["Primero nos alimentamos, después nos duchamos y, cuando la temperatura corporal volvió a la normalidad, elongamos."] }
+      ]}
+    ]
+  },
+  {
+    id:"d2", label:"Día 2",
+    focus:"Seguimos con full body. Movimientos lentos y pausados, no es una carrera. Cuidá la zona lumbar en cada empuje de ombligo.",
+    blocks:[
+      { key:"cal", title:"Entrada en calor", exercises:[
+        { ref:"2", name:"Empuje el suelo", stat:"3x10''", tips:["Busco que el ombligo empuje tu zona lumbar."] },
+        { ref:"14", name:"Abd. cortitas (pies abajo)", stat:"3x15", tips:["No despegues la zona lumbar del suelo para hacer la contracción abdominal."] },
+        { ref:"48", name:"Empuje de cadera", stat:"3x10", tips:["Busco que el ombligo empuje tu zona lumbar. No confundas subir la cadera con pasarte de la línea del cuerpo: quedá alineada entre rodillas, cadera y hombros. Cuidá la lumbar.","Movimientos lentos y pausados, no es una carrera. Sostené la isometría 2 segundos arriba."] }
+      ]},
+      { key:"work", title:"Trabajo del día", meta:"Full body", exercises:[
+        { ref:"32", name:"Angelitos acostado", stat:"3x10", tips:["Hacelos a velocidad lenta, despacio, así se va adaptando todo tu tejido muscular."] },
+        { ref:"187", name:"Extensión de tobillos parada (gemelos)", stat:"3x12", tips:["Fijate si tenés algún escalón o máquina. Importante darle recorrido y trabajar despacio."] },
+        { ref:"98", name:"Vuelos posteriores (parado, sentado y a 1 brazo)", stat:"3x10", tips:["Sin mover la cintura ni la espalda, despacio subo y bajo juntando las escápulas."] },
+        { ref:"142", name:"Sentadilla 1 pierna en silla o sillón", stat:"3x6 c/lado", tips:["Busco que el ombligo empuje la zona lumbar. Bajá despacio, sin caer desplomada al banco. Una vez dominado, sumamos un disco sobre el pecho."] },
+        { ref:"112", name:"Curl alternado con mancuernas", stat:"2x10", tips:[] },
+        { ref:"126", name:"Elev. pierna flexionada c/tobillera", stat:"3x12 c/lado", tips:["Sostené arriba 1 segundo."] },
+        { ref:"118", name:"Extensiones en polea c/ barra", stat:"3x15", tips:["El codo no se mueve y se mantiene alineado al hombro. Se mueve solo el antebrazo, con esfuerzo del tríceps."] }
+      ]},
+      { key:"aero", title:"Aeróbico", exercises:[
+        { name:"Continuo — trote liviano", stat:"10'", tips:[] }
+      ]},
+      { key:"elong", title:"Elongación", exercises:[
+        { name:"Elongación", stat:"10'", tips:["Elongamos todo el cuerpo."] }
+      ]}
+    ]
+  },
+  {
+    id:"d3", label:"Día 3",
+    focus:"Cerramos la semana con full body y zona media. El abdomen siempre empujando hacia la columna.",
+    blocks:[
+      { key:"cal", title:"Entrada en calor", exercises:[
+        { ref:"3", name:"Empujo al cielo", stat:"3x15''", tips:["Símil a los de empuje, pero acá pensá que debajo del ombligo hay un cigarrillo prendido: si apoyás la panza te quema."] },
+        { ref:"5", name:"Superman isométrico", stat:"3x10'' c/lado", tips:["Cuidá que el abdomen esté empujando hacia la columna, como venimos trabajando."] },
+        { ref:"9", name:"Plancha alta isométrica (brazos extendidos)", stat:"3x15''", tips:["Cuidá que el abdomen esté empujando hacia la columna, como venimos trabajando."] }
+      ]},
+      { key:"work", title:"Trabajo del día", meta:"Full body", exercises:[
+        { ref:"183", name:"Prensa", stat:"3x10", tips:[] },
+        { ref:"82", name:"Tirones al pecho en polea", stat:"3x15·12·10", tips:["Aumentá la carga a medida que disminuyen las repeticiones."] },
+        { ref:"236", name:"Plancha alta + toco hombro", stat:"3x10", tips:["Son 5 toques con cada brazo."] },
+        { ref:"111", name:"Martillo con mancuernas", stat:"3x10 c/lado", tips:[] },
+        { ref:"97", name:"Vuelos laterales", stat:"3x10", tips:[] },
+        { ref:"121", name:"Francés tras nuca a 1 brazo", stat:"3x8 c/lado", tips:[] },
+        { ref:"168", name:"Flexión de isquios en camilla delantera a 1 pierna", stat:"3x10", tips:["Quizás tengas una máquina para este ejercicio: usala si es buena."] }
+      ]},
+      { key:"aero", title:"Aeróbico", exercises:[
+        { name:"Continuo — caminata inclinada", stat:"15'", tips:[] }
+      ]},
+      { key:"elong", title:"Elongación", exercises:[
+        { name:"Elongación", stat:"10'", tips:["Suplemento, ducha y elongo."] }
+      ]}
+    ]
+  }
+];
+
+/* ---------- Persistencia (localStorage con respaldo en memoria) ---------- */
+const STORE_KEY = "strongRutina.v1";
+let mem = {};
+const store = {
+  read(){
+    try{ const raw = localStorage.getItem(STORE_KEY); return raw ? JSON.parse(raw) : {}; }
+    catch(e){ return mem; }
+  },
+  write(obj){
+    mem = obj;
+    try{ localStorage.setItem(STORE_KEY, JSON.stringify(obj)); }catch(e){}
+  }
+};
+let state = store.read();
+if(!state.done) state = { done:{}, day:"d1" };
+
+const exId = (dayId, blockKey, i) => `${dayId}-${blockKey}-${i}`;
+const isDone = id => !!state.done[id];
+const setDone = (id, val) => { if(val) state.done[id]=true; else delete state.done[id]; store.write(state); };
+
+/* ---------- Render ---------- */
+const dayTabs = document.getElementById("dayTabs");
+const dayContent = document.getElementById("dayContent");
+const heroTitle = document.getElementById("heroTitle");
+const heroFocus = document.querySelector(".hero__focus");
+const barFill = document.getElementById("barFill");
+const progressCount = document.getElementById("progressCount");
+
+function dayStats(day){
+  let total=0, done=0;
+  day.blocks.forEach(b => b.exercises.forEach((_,i) => {
+    total++; if(isDone(exId(day.id,b.key,i))) done++;
+  }));
+  return {total, done};
+}
+
+function renderTabs(){
+  dayTabs.innerHTML = "";
+  DAYS.forEach((day,idx) => {
+    const {total,done} = dayStats(day);
+    const btn = document.createElement("button");
+    btn.className = "day-tab";
+    btn.setAttribute("role","tab");
+    btn.setAttribute("aria-selected", state.day===day.id ? "true":"false");
+    btn.dataset.day = day.id;
+    const complete = total>0 && done===total;
+    btn.innerHTML = `
+      <span class="day-tab__n">${idx+1}</span>
+      <span class="day-tab__l">Día</span>
+      <span class="day-tab__done">${complete ? "✓ Completo" : (done>0 ? done+"/"+total : "&nbsp;")}</span>`;
+    btn.addEventListener("click", () => { state.day=day.id; store.write(state); renderAll(); });
+    dayTabs.appendChild(btn);
+  });
+}
+
+function renderDay(){
+  const day = DAYS.find(d => d.id===state.day) || DAYS[0];
+  const dayNum = DAYS.indexOf(day)+1;
+  heroTitle.textContent = `Día ${dayNum}`;
+  heroFocus.textContent = day.focus;
+
+  dayContent.innerHTML = "";
+  day.blocks.forEach((block, bIdx) => {
+    const sec = document.createElement("section");
+    sec.className = "block";
+    sec.innerHTML = `
+      <div class="block__head">
+        <span class="block__idx">${bIdx+1}</span>
+        <h2 class="block__title">${block.title}</h2>
+        ${block.meta ? `<span class="block__meta">${block.meta}</span>` : ""}
+      </div>`;
+    block.exercises.forEach((ex,i) => {
+      const id = exId(day.id, block.key, i);
+      const done = isDone(id);
+      const hasTips = ex.tips && ex.tips.length;
+      const card = document.createElement("article");
+      card.className = "ex" + (done ? " is-done":"");
+      card.dataset.id = id;
+      card.innerHTML = `
+        <div class="ex__top">
+          <button class="check" role="checkbox" aria-checked="${done}" aria-label="Marcar ${ex.name} como hecho" data-check="${id}">
+            <svg viewBox="0 0 24 24"><polyline points="4 12 10 18 20 6"></polyline></svg>
+          </button>
+          <div class="ex__body">
+            <div class="ex__name">${ex.name}</div>
+            <div class="ex__tags">
+              <span class="stat">${ex.stat}</span>
+              ${ex.ref ? `<span class="ref" title="N.º de ejercicio">Nº ${ex.ref}</span>` : ""}
+            </div>
+            ${hasTips ? `<button class="tip-btn" aria-expanded="false" data-tip="${id}">Técnica <span class="chev">▾</span></button>` : ""}
+          </div>
+        </div>
+        ${hasTips ? `<div class="tip" id="tip-${id}">${ex.tips.map(t=>`<p>${t}</p>`).join("")}</div>` : ""}`;
+      sec.appendChild(card);
+    });
+    dayContent.appendChild(sec);
+  });
+}
+
+function renderProgress(){
+  const day = DAYS.find(d => d.id===state.day) || DAYS[0];
+  const {total,done} = dayStats(day);
+  const pct = total ? Math.round(done/total*100) : 0;
+  barFill.style.width = pct + "%";
+  barFill.classList.toggle("is-full", total>0 && done===total);
+  progressCount.innerHTML = `<b>${done}</b>/${total} hechos`;
+}
+
+function renderAll(){ renderTabs(); renderDay(); renderProgress(); }
+
+/* ---------- Interacción ---------- */
+dayContent.addEventListener("click", (e) => {
+  const checkBtn = e.target.closest("[data-check]");
+  if(checkBtn){
+    const id = checkBtn.dataset.check;
+    setDone(id, !isDone(id));
+    const card = checkBtn.closest(".ex");
+    const done = isDone(id);
+    card.classList.toggle("is-done", done);
+    checkBtn.setAttribute("aria-checked", done);
+    renderProgress(); renderTabs();
+    return;
+  }
+  const tipBtn = e.target.closest("[data-tip]");
+  if(tipBtn){
+    const tip = document.getElementById("tip-"+tipBtn.dataset.tip);
+    const open = tip.classList.toggle("is-open");
+    tipBtn.setAttribute("aria-expanded", open);
+  }
+});
+
+// Toggle check con teclado (Enter / Espacio) sobre el rol checkbox
+dayContent.addEventListener("keydown", (e) => {
+  const checkBtn = e.target.closest("[data-check]");
+  if(checkBtn && (e.key===" " || e.key==="Enter")){ e.preventDefault(); checkBtn.click(); }
+});
+
+document.getElementById("resetDay").addEventListener("click", () => {
+  const day = DAYS.find(d => d.id===state.day) || DAYS[0];
+  day.blocks.forEach(b => b.exercises.forEach((_,i)=> delete state.done[exId(day.id,b.key,i)]));
+  store.write(state); renderAll();
+});
+
+/* ---------- Notas del coach ---------- */
+const scrim = document.getElementById("scrim");
+const drawer = document.getElementById("drawer");
+const notesBody = document.getElementById("notesBody");
+function buildNotes(){
+  let html = `<div class="welcome">${COACH.welcome.map(p=>`<p>${p}</p>`).join("")}</div>`;
+  html += COACH.notes.map(n => `
+    <div class="note ${n.key?"note--key":""}">
+      <span class="note__tag">${n.tag}</span>
+      <p>${n.text}</p>
+    </div>`).join("");
+  notesBody.innerHTML = html;
+}
+function openNotes(){ buildNotes(); scrim.classList.add("is-open"); drawer.classList.add("is-open"); drawer.setAttribute("aria-hidden","false"); }
+function closeNotes(){ scrim.classList.remove("is-open"); drawer.classList.remove("is-open"); drawer.setAttribute("aria-hidden","true"); }
+document.getElementById("openNotes").addEventListener("click", openNotes);
+document.getElementById("closeNotes").addEventListener("click", closeNotes);
+scrim.addEventListener("click", closeNotes);
+
+/* ---------- Temporizador de descanso ---------- */
+const fab = document.getElementById("fabTimer");
+const timer = document.getElementById("timer");
+const timerTime = document.getElementById("timerTime");
+const timerToggle = document.getElementById("timerToggle");
+const timerReset = document.getElementById("timerReset");
+const closeTimer = document.getElementById("closeTimer");
+let duration = 90, remaining = 90, tick = null, running = false;
+
+function fmt(s){ const m=Math.floor(s/60), ss=s%60; return m+":"+String(ss).padStart(2,"0"); }
+function paintTimer(){ timerTime.textContent = fmt(remaining); }
+function beep(){
+  try{
+    const Ctx = window.AudioContext || window.webkitAudioContext; if(!Ctx) return;
+    const ctx = new Ctx();
+    [0,0.22,0.44].forEach(t=>{
+      const o=ctx.createOscillator(), g=ctx.createGain();
+      o.frequency.value=880; o.type="sine";
+      o.connect(g); g.connect(ctx.destination);
+      g.gain.setValueAtTime(0.0001, ctx.currentTime+t);
+      g.gain.exponentialRampToValueAtTime(0.4, ctx.currentTime+t+0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime+t+0.18);
+      o.start(ctx.currentTime+t); o.stop(ctx.currentTime+t+0.2);
+    });
+  }catch(e){}
+  try{ if(navigator.vibrate) navigator.vibrate([120,80,120]); }catch(e){}
+}
+function stopTick(){ clearInterval(tick); tick=null; running=false; timerToggle.textContent="Iniciar"; }
+function startTick(){
+  if(running) return;
+  running=true; timerToggle.textContent="Pausar";
+  tick = setInterval(()=>{
+    remaining--;
+    if(remaining<=0){
+      remaining=0; paintTimer(); stopTick();
+      timerTime.classList.add("is-alarm"); beep();
+      setTimeout(()=>{ timerTime.classList.remove("is-alarm"); remaining=duration; paintTimer(); }, 2500);
+      return;
+    }
+    paintTimer();
+  }, 1000);
+}
+timerToggle.addEventListener("click", ()=> running ? stopTick() : startTick());
+timerReset.addEventListener("click", ()=>{ stopTick(); remaining=duration; timerTime.classList.remove("is-alarm"); paintTimer(); });
+document.querySelectorAll(".preset").forEach(p=>{
+  p.addEventListener("click", ()=>{
+    document.querySelectorAll(".preset").forEach(x=>x.setAttribute("aria-pressed","false"));
+    p.setAttribute("aria-pressed","true");
+    duration = parseInt(p.dataset.secs,10); stopTick(); remaining=duration;
+    timerTime.classList.remove("is-alarm"); paintTimer();
+  });
+});
+function openTimer(){ timer.classList.add("is-open"); fab.style.opacity="0"; fab.style.pointerEvents="none"; }
+function hideTimer(){ timer.classList.remove("is-open"); fab.style.opacity="1"; fab.style.pointerEvents="auto"; }
+fab.addEventListener("click", openTimer);
+closeTimer.addEventListener("click", hideTimer);
+
+/* ---------- Init ---------- */
+renderAll();
+paintTimer();
+</script>
+</body>
+</html>

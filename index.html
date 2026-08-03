@@ -206,6 +206,64 @@
   .tip p{margin:0}
   .tip p + p{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line-strong)}
 
+  /* ---------- Video ---------- */
+  .ex__top.has-video{align-items:flex-start}
+  .thumb{
+    flex:none;width:76px;height:76px;border-radius:11px;overflow:hidden;
+    background:#22232a;position:relative;display:block;border:none;padding:0;
+    box-shadow:inset 0 0 0 1.5px var(--line);
+  }
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block;opacity:.92}
+  .thumb.no-img img{display:none}
+  .thumb__play{
+    position:absolute;inset:0;display:grid;place-items:center;
+    background:linear-gradient(180deg,rgba(23,24,28,.05),rgba(23,24,28,.45));
+  }
+  .thumb__play span{
+    width:30px;height:30px;border-radius:50%;background:var(--accent);
+    display:grid;place-items:center;box-shadow:0 3px 10px rgba(0,0,0,.35);
+  }
+  .thumb__play svg{width:11px;height:11px;fill:#fff;margin-left:2px}
+  .thumb:hover .thumb__play span{background:#fff}
+  .thumb:hover .thumb__play svg{fill:var(--accent)}
+  .video-btn{
+    display:inline-flex;align-items:center;gap:6px;margin-top:11px;margin-right:14px;
+    font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:12.5px;
+    letter-spacing:.08em;text-transform:uppercase;color:var(--accent-deep);
+  }
+  .ex__actions{display:flex;flex-wrap:wrap;align-items:center;gap:0}
+  .ex__actions .tip-btn{margin-right:14px}
+
+  .vmodal{
+    position:fixed;inset:0;z-index:60;display:none;
+    align-items:center;justify-content:center;padding:16px;
+    background:rgba(23,24,28,.72);
+  }
+  .vmodal.is-open{display:flex}
+  .vmodal__box{
+    width:min(760px,100%);background:var(--card);border-radius:16px;overflow:hidden;
+    box-shadow:0 30px 70px -20px rgba(0,0,0,.7);
+  }
+  .vmodal__head{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:13px 14px;background:var(--ink);color:#fff;
+  }
+  .vmodal__title{
+    font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:18px;
+    letter-spacing:.05em;text-transform:uppercase;line-height:1.1;
+  }
+  .vmodal__frame{position:relative;width:100%;aspect-ratio:16/10;background:#000}
+  .vmodal__frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .vmodal__foot{
+    padding:11px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;
+    font-size:12.5px;color:var(--muted);
+  }
+  .vmodal__foot a{
+    font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:13px;
+    letter-spacing:.06em;text-transform:uppercase;color:var(--accent-deep);
+    text-decoration:none;border-bottom:1.5px solid currentColor;white-space:nowrap;
+  }
+
   /* ---------- Coach notes drawer ---------- */
   .scrim{
     position:fixed;inset:0;background:rgba(23,24,28,.5);opacity:0;visibility:hidden;
@@ -355,6 +413,21 @@
   <div class="drawer__body" id="notesBody"></div>
 </aside>
 
+<!-- Video player -->
+<div class="vmodal" id="vmodal" role="dialog" aria-modal="true" aria-label="Video del ejercicio">
+  <div class="vmodal__box">
+    <div class="vmodal__head">
+      <span class="vmodal__title" id="vmodalTitle">Ejercicio</span>
+      <button class="x-btn" id="vmodalClose" aria-label="Cerrar video">✕</button>
+    </div>
+    <div class="vmodal__frame"><iframe id="vmodalFrame" src="" allow="autoplay; fullscreen" allowfullscreen title="Video del ejercicio"></iframe></div>
+    <div class="vmodal__foot">
+      <span>¿No carga? Abrilo directo en Drive.</span>
+      <a id="vmodalLink" href="#" target="_blank" rel="noopener">Abrir en Drive ↗</a>
+    </div>
+  </div>
+</div>
+
 <!-- Rest timer -->
 <button class="fab" id="fabTimer" aria-haspopup="dialog"><span class="fab__dot"></span> Descanso</button>
 <div class="timer" id="timer" role="dialog" aria-label="Temporizador de descanso">
@@ -400,17 +473,17 @@ const DAYS = [
     focus:"Acondicionar todo el cuerpo, reeducar posturas y afianzar la zona media. Trabajá lento y sentí la contracción.",
     blocks:[
       { key:"cal", title:"Entrada en calor", exercises:[
-        { ref:"30", name:"Nados", stat:"3x10", tips:["Pensá que te aprietan con un dedo en la columna y con tus escápulas debés presionarlo."] },
-        { ref:"4", name:"Bicho Muerto", stat:"2x12", tips:["Busco que el ombligo empuje tu zona lumbar. Extendé brazo y pierna sin levantar el suelo pélvico, hasta antes de que se arquee la espalda."] }
+        { ref:"30", name:"Nados", stat:"3x10", video:"1cGn7JwUXCJj-fZw2Q0uBNGr84OLLdj-I", tips:["Pensá que te aprietan con un dedo en la columna y con tus escápulas debés presionarlo."] },
+        { ref:"4", name:"Bicho Muerto", stat:"2x12", video:"1vBid06Zo2vPFeYf9aToHXL_KD7P0o49v", tips:["Busco que el ombligo empuje tu zona lumbar. Extendé brazo y pierna sin levantar el suelo pélvico, hasta antes de que se arquee la espalda."] }
       ]},
       { key:"work", title:"Trabajo del día", meta:"Full body", exercises:[
-        { ref:"136", name:"Buenos días", stat:"3x10", tips:["Manos tras la nuca. Concentrate en que los glúteos estén contraídos todo el recorrido, sin perder tensión. Trabajá despacio."] },
-        { ref:"146", name:"Sentadilla trasera", stat:"3x10", tips:["Abdomen bien firme, torso derecho y cabeza alineada."] },
-        { ref:"70", name:"Apertura plana", stat:"3x8", tips:[] },
-        { ref:"86", name:"Serrucho", stat:"3x10 c/lado", tips:[] },
-        { ref:"133", name:"Abducción lateral acostado", stat:"3x15 c/lado", tips:["Con tobilleras. Sostené 1 seg arriba antes de descender la pierna. Con ambas piernas formá una “>”: no te pases de esa extensión aunque la cadera lo permita, o perdés contracción en los glúteos."] },
-        { ref:"164", name:"Extensión de cuádriceps en camilla delantera", stat:"3x12", tips:[] },
-        { ref:"95", name:"Press Militar (mancuernas)", stat:"3x8", tips:["Hacelo parada, buscando simetría con ambos brazos y el torso alineado."] }
+        { ref:"136", name:"Buenos días", stat:"3x10", video:"1IBh-OkuTnl9ZxrfnPXzJIzO4bvmSy8pj", tips:["Manos tras la nuca. Concentrate en que los glúteos estén contraídos todo el recorrido, sin perder tensión. Trabajá despacio."] },
+        { ref:"146", name:"Sentadilla trasera", stat:"3x10", video:"1wJWQItyxASCcn4OhNJH-61Q37cstHF5F", tips:["Abdomen bien firme, torso derecho y cabeza alineada."] },
+        { ref:"70", name:"Apertura plana", stat:"3x8", video:"11D4kWprCiTMAi3zz3Ybma8InEZO3OjNX", tips:[] },
+        { ref:"86", name:"Serrucho", stat:"3x10 c/lado", video:"1IhSPF8zfPiHLN4SOnPqMnOnVCtLGfiNk", tips:[] },
+        { ref:"133", name:"Abducción lateral acostado", stat:"3x15 c/lado", video:"1V9m4sd7Th7QgtvqsbCJb8f-OpCJ9oznN", tips:["Con tobilleras. Sostené 1 seg arriba antes de descender la pierna. Con ambas piernas formá una “>”: no te pases de esa extensión aunque la cadera lo permita, o perdés contracción en los glúteos."] },
+        { ref:"164", name:"Extensión de cuádriceps en camilla delantera", stat:"3x12", video:"1rwVE9_Fcn6H_j7tYSq_0xKfADJtqc_UB", tips:[] },
+        { ref:"95", name:"Press Militar (mancuernas)", stat:"3x8", video:"1LYN8HnyTHK-geRoYH1d6xSaVjF6WmXIE", tips:["Hacelo parada, buscando simetría con ambos brazos y el torso alineado."] }
       ]},
       { key:"aero", title:"Aeróbico", exercises:[
         { name:"Continuo — elíptico o bici", stat:"20'", tips:["A un ritmo que te permita cumplir el tiempo estipulado. Podés alternar la inclinación o empezar en plano horizontal."] }
@@ -552,8 +625,15 @@ function renderDay(){
       const card = document.createElement("article");
       card.className = "ex" + (done ? " is-done":"");
       card.dataset.id = id;
+      const vid = ex.video || "";
+      const thumbHTML = vid ? `
+            <button class="thumb" data-video="${vid}" data-name="${ex.name}" aria-label="Ver video de ${ex.name}">
+              <img src="https://drive.google.com/thumbnail?id=${vid}&sz=w320" alt="" loading="lazy"
+                   onerror="this.closest('.thumb').classList.add('no-img')">
+              <span class="thumb__play"><span><svg viewBox="0 0 12 12"><polygon points="2,1 11,6 2,11"></polygon></svg></span></span>
+            </button>` : "";
       card.innerHTML = `
-        <div class="ex__top">
+        <div class="ex__top${vid ? " has-video":""}">
           <button class="check" role="checkbox" aria-checked="${done}" aria-label="Marcar ${ex.name} como hecho" data-check="${id}">
             <svg viewBox="0 0 24 24"><polyline points="4 12 10 18 20 6"></polyline></svg>
           </button>
@@ -563,8 +643,12 @@ function renderDay(){
               <span class="stat">${ex.stat}</span>
               ${ex.ref ? `<span class="ref" title="N.º de ejercicio">Nº ${ex.ref}</span>` : ""}
             </div>
-            ${hasTips ? `<button class="tip-btn" aria-expanded="false" data-tip="${id}">Técnica <span class="chev">▾</span></button>` : ""}
+            <div class="ex__actions">
+              ${vid ? `<button class="video-btn" data-video="${vid}" data-name="${ex.name}">▶ Ver video</button>` : ""}
+              ${hasTips ? `<button class="tip-btn" aria-expanded="false" data-tip="${id}">Técnica <span class="chev">▾</span></button>` : ""}
+            </div>
           </div>
+          ${thumbHTML}
         </div>
         ${hasTips ? `<div class="tip" id="tip-${id}">${ex.tips.map(t=>`<p>${t}</p>`).join("")}</div>` : ""}`;
       sec.appendChild(card);
@@ -597,6 +681,8 @@ dayContent.addEventListener("click", (e) => {
     renderProgress(); renderTabs();
     return;
   }
+  const vBtn = e.target.closest("[data-video]");
+  if(vBtn){ openVideo(vBtn.dataset.video, vBtn.dataset.name); return; }
   const tipBtn = e.target.closest("[data-tip]");
   if(tipBtn){
     const tip = document.getElementById("tip-"+tipBtn.dataset.tip);
@@ -615,6 +701,31 @@ document.getElementById("resetDay").addEventListener("click", () => {
   const day = DAYS.find(d => d.id===state.day) || DAYS[0];
   day.blocks.forEach(b => b.exercises.forEach((_,i)=> delete state.done[exId(day.id,b.key,i)]));
   store.write(state); renderAll();
+});
+
+/* ---------- Video del ejercicio ---------- */
+const vmodal = document.getElementById("vmodal");
+const vframe = document.getElementById("vmodalFrame");
+const vtitle = document.getElementById("vmodalTitle");
+const vlink  = document.getElementById("vmodalLink");
+function openVideo(id, name){
+  vtitle.textContent = name || "Ejercicio";
+  vlink.href = `https://drive.google.com/file/d/${id}/view`;
+  vframe.src = `https://drive.google.com/file/d/${id}/preview`;
+  vmodal.classList.add("is-open");
+  document.body.style.overflow = "hidden";
+}
+function closeVideo(){
+  vmodal.classList.remove("is-open");
+  vframe.src = "";
+  document.body.style.overflow = "";
+}
+document.getElementById("vmodalClose").addEventListener("click", closeVideo);
+vmodal.addEventListener("click", e => { if(e.target === vmodal) closeVideo(); });
+document.addEventListener("keydown", e => {
+  if(e.key !== "Escape") return;
+  if(vmodal.classList.contains("is-open")) closeVideo();
+  else if(drawer.classList.contains("is-open")) closeNotes();
 });
 
 /* ---------- Notas del coach ---------- */

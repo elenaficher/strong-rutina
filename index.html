@@ -236,32 +236,62 @@
 
   .vmodal{
     position:fixed;inset:0;z-index:60;display:none;
-    align-items:center;justify-content:center;padding:16px;
-    background:rgba(23,24,28,.72);
+    flex-direction:column;background:#000;
   }
   .vmodal.is-open{display:flex}
-  .vmodal__box{
-    width:min(760px,100%);background:var(--card);border-radius:16px;overflow:hidden;
-    box-shadow:0 30px 70px -20px rgba(0,0,0,.7);
-  }
   .vmodal__head{
     display:flex;align-items:center;justify-content:space-between;gap:12px;
-    padding:13px 14px;background:var(--ink);color:#fff;
+    padding:calc(10px + env(safe-area-inset-top)) 14px 10px;
+    background:var(--ink);color:#fff;flex:none;
+    border-bottom:2px solid var(--accent);
   }
+  .vmodal__head .x-btn{flex:none}
   .vmodal__title{
-    font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:18px;
-    letter-spacing:.05em;text-transform:uppercase;line-height:1.1;
+    font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:17px;
+    letter-spacing:.05em;text-transform:uppercase;line-height:1.15;
+    overflow:hidden;text-overflow:ellipsis;
   }
-  .vmodal__frame{position:relative;width:100%;aspect-ratio:16/10;background:#000}
+  .vmodal__frame{flex:1;position:relative;width:100%;background:#000;min-height:0}
   .vmodal__frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
   .vmodal__foot{
-    padding:11px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;
-    font-size:12.5px;color:var(--muted);
+    flex:none;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    display:flex;justify-content:space-between;align-items:center;gap:12px;
+    font-size:12.5px;color:rgba(255,255,255,.55);background:var(--ink);
   }
   .vmodal__foot a{
     font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:13px;
-    letter-spacing:.06em;text-transform:uppercase;color:var(--accent-deep);
-    text-decoration:none;border-bottom:1.5px solid currentColor;white-space:nowrap;
+    letter-spacing:.06em;text-transform:uppercase;color:#fff;
+    text-decoration:none;border-bottom:1.5px solid var(--accent);white-space:nowrap;
+  }
+  .vmodal:fullscreen{background:#000}
+
+  /* ---------- Superserie ---------- */
+  .ss{
+    position:relative;margin:0 0 10px;padding:11px 11px 4px 13px;
+    background:#E3E1D8;border-radius:var(--radius);
+    border:1.5px solid rgba(23,24,28,.12);
+  }
+  .ss::before{
+    content:"";position:absolute;left:0;top:11px;bottom:11px;width:4px;
+    background:var(--accent);border-radius:0 4px 4px 0;
+  }
+  .ss__head{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  .ss__badge{
+    font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:12px;
+    letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--accent);
+    padding:3px 9px;border-radius:6px;
+  }
+  .ss__hint{font-size:12.5px;color:#5c5d57}
+  .ss .ex{margin-bottom:8px;box-shadow:none}
+  .ss__ord{
+    display:inline-block;margin-right:7px;
+    font-family:"Anton",sans-serif;font-size:14px;color:var(--accent);
+    vertical-align:1px;letter-spacing:.02em;
+  }
+  .ex.is-done .ss__ord{color:var(--done)}
+  .ss__foot{
+    display:flex;align-items:center;gap:8px;margin:0;padding:2px 2px 8px;
+    font-size:12.5px;color:#5c5d57;
   }
 
   /* ---------- Coach notes drawer ---------- */
@@ -415,16 +445,14 @@
 
 <!-- Video player -->
 <div class="vmodal" id="vmodal" role="dialog" aria-modal="true" aria-label="Video del ejercicio">
-  <div class="vmodal__box">
-    <div class="vmodal__head">
-      <span class="vmodal__title" id="vmodalTitle">Ejercicio</span>
-      <button class="x-btn" id="vmodalClose" aria-label="Cerrar video">✕</button>
-    </div>
-    <div class="vmodal__frame"><iframe id="vmodalFrame" src="" allow="autoplay; fullscreen" allowfullscreen title="Video del ejercicio"></iframe></div>
-    <div class="vmodal__foot">
-      <span>¿No carga? Abrilo directo en Drive.</span>
-      <a id="vmodalLink" href="#" target="_blank" rel="noopener">Abrir en Drive ↗</a>
-    </div>
+  <div class="vmodal__head">
+    <span class="vmodal__title" id="vmodalTitle">Ejercicio</span>
+    <button class="x-btn" id="vmodalClose" aria-label="Cerrar video">✕</button>
+  </div>
+  <div class="vmodal__frame"><iframe id="vmodalFrame" src="" allow="autoplay; fullscreen" allowfullscreen title="Video del ejercicio"></iframe></div>
+  <div class="vmodal__foot">
+    <span>¿No carga? Abrilo directo en Drive.</span>
+    <a id="vmodalLink" href="#" target="_blank" rel="noopener">Abrir en Drive ↗</a>
   </div>
 </div>
 
@@ -479,8 +507,8 @@ const DAYS = [
       { key:"work", title:"Trabajo del día", meta:"Full body", exercises:[
         { ref:"136", name:"Buenos días", stat:"3x10", video:"1IBh-OkuTnl9ZxrfnPXzJIzO4bvmSy8pj", tips:["Manos tras la nuca. Concentrate en que los glúteos estén contraídos todo el recorrido, sin perder tensión. Trabajá despacio."] },
         { ref:"146", name:"Sentadilla trasera", stat:"3x10", video:"1wJWQItyxASCcn4OhNJH-61Q37cstHF5F", tips:["Abdomen bien firme, torso derecho y cabeza alineada."] },
-        { ref:"70", name:"Apertura plana", stat:"3x8", video:"11D4kWprCiTMAi3zz3Ybma8InEZO3OjNX", tips:[] },
-        { ref:"86", name:"Serrucho", stat:"3x10 c/lado", video:"1IhSPF8zfPiHLN4SOnPqMnOnVCtLGfiNk", tips:[] },
+        { ref:"70", name:"Apertura plana", stat:"3x8", ss:"d1-a", video:"11D4kWprCiTMAi3zz3Ybma8InEZO3OjNX", tips:[] },
+        { ref:"86", name:"Serrucho", stat:"3x10 c/lado", ss:"d1-a", video:"1IhSPF8zfPiHLN4SOnPqMnOnVCtLGfiNk", tips:[] },
         { ref:"133", name:"Abducción lateral acostado", stat:"3x15 c/lado", video:"1V9m4sd7Th7QgtvqsbCJb8f-OpCJ9oznN", tips:["Con tobilleras. Sostené 1 seg arriba antes de descender la pierna. Con ambas piernas formá una “>”: no te pases de esa extensión aunque la cadera lo permita, o perdés contracción en los glúteos."] },
         { ref:"164", name:"Extensión de cuádriceps en camilla delantera", stat:"3x12", video:"1rwVE9_Fcn6H_j7tYSq_0xKfADJtqc_UB", tips:[] },
         { ref:"95", name:"Press Militar (mancuernas)", stat:"3x8", video:"1LYN8HnyTHK-geRoYH1d6xSaVjF6WmXIE", tips:["Hacelo parada, buscando simetría con ambos brazos y el torso alineado."] }
@@ -498,18 +526,18 @@ const DAYS = [
     focus:"Seguimos con full body. Movimientos lentos y pausados, no es una carrera. Cuidá la zona lumbar en cada empuje de ombligo.",
     blocks:[
       { key:"cal", title:"Entrada en calor", exercises:[
-        { ref:"2", name:"Empuje el suelo", stat:"3x10''", tips:["Busco que el ombligo empuje tu zona lumbar."] },
-        { ref:"14", name:"Abd. cortitas (pies abajo)", stat:"3x15", tips:["No despegues la zona lumbar del suelo para hacer la contracción abdominal."] },
-        { ref:"48", name:"Empuje de cadera", stat:"3x10", tips:["Busco que el ombligo empuje tu zona lumbar. No confundas subir la cadera con pasarte de la línea del cuerpo: quedá alineada entre rodillas, cadera y hombros. Cuidá la lumbar.","Movimientos lentos y pausados, no es una carrera. Sostené la isometría 2 segundos arriba."] }
+        { ref:"2", name:"Empuje el suelo", stat:"3x10''", video:"1iblaT4xT6AukesRifeD3WZe5MWvVWCNV", tips:["Busco que el ombligo empuje tu zona lumbar."] },
+        { ref:"14", name:"Abd. cortitas (pies abajo)", stat:"3x15", video:"1t76qcxY3FkD1leYItLLzkdtmGat7aarp", tips:["No despegues la zona lumbar del suelo para hacer la contracción abdominal."] },
+        { ref:"48", name:"Empuje de cadera", stat:"3x10", video:"1vehzwmszwKPmIWMzCd0DcGtR9ynG9ArL", tips:["Busco que el ombligo empuje tu zona lumbar. No confundas subir la cadera con pasarte de la línea del cuerpo: quedá alineada entre rodillas, cadera y hombros. Cuidá la lumbar.","Movimientos lentos y pausados, no es una carrera. Sostené la isometría 2 segundos arriba."] }
       ]},
       { key:"work", title:"Trabajo del día", meta:"Full body", exercises:[
-        { ref:"32", name:"Angelitos acostado", stat:"3x10", tips:["Hacelos a velocidad lenta, despacio, así se va adaptando todo tu tejido muscular."] },
-        { ref:"187", name:"Extensión de tobillos parada (gemelos)", stat:"3x12", tips:["Fijate si tenés algún escalón o máquina. Importante darle recorrido y trabajar despacio."] },
-        { ref:"98", name:"Vuelos posteriores (parado, sentado y a 1 brazo)", stat:"3x10", tips:["Sin mover la cintura ni la espalda, despacio subo y bajo juntando las escápulas."] },
-        { ref:"142", name:"Sentadilla 1 pierna en silla o sillón", stat:"3x6 c/lado", tips:["Busco que el ombligo empuje la zona lumbar. Bajá despacio, sin caer desplomada al banco. Una vez dominado, sumamos un disco sobre el pecho."] },
-        { ref:"112", name:"Curl alternado con mancuernas", stat:"2x10", tips:[] },
-        { ref:"126", name:"Elev. pierna flexionada c/tobillera", stat:"3x12 c/lado", tips:["Sostené arriba 1 segundo."] },
-        { ref:"118", name:"Extensiones en polea c/ barra", stat:"3x15", tips:["El codo no se mueve y se mantiene alineado al hombro. Se mueve solo el antebrazo, con esfuerzo del tríceps."] }
+        { ref:"32", name:"Angelitos acostado", stat:"3x10", video:"1OCbWMo1QsgEWlHVuijH5y4jSjnaJtLB_", tips:["Hacelos a velocidad lenta, despacio, así se va adaptando todo tu tejido muscular."] },
+        { ref:"187", name:"Extensión de tobillos parada (gemelos)", stat:"3x12", video:"11X_dRSJHEwNbFrbC7rDe7Me-YgSf7zmc", tips:["Fijate si tenés algún escalón o máquina. Importante darle recorrido y trabajar despacio."] },
+        { ref:"98", name:"Vuelos posteriores (parado, sentado y a 1 brazo)", stat:"3x10", video:"1UVmCTbY_0edj1DUO5OAlT9Io1iVBgy4q", tips:["Sin mover la cintura ni la espalda, despacio subo y bajo juntando las escápulas."] },
+        { ref:"142", name:"Sentadilla 1 pierna en silla o sillón", stat:"3x6 c/lado", video:"1fwD4fZ24tjYHrNSDvutfx9SMwyFUOsxQ", tips:["Busco que el ombligo empuje la zona lumbar. Bajá despacio, sin caer desplomada al banco. Una vez dominado, sumamos un disco sobre el pecho."] },
+        { ref:"112", name:"Curl alternado con mancuernas", stat:"2x10", video:"15meqcWDSRLi7wXYvSeX-PHvB5jtPZYZa", tips:[] },
+        { ref:"126", name:"Elev. pierna flexionada c/tobillera", stat:"3x12 c/lado", video:"11W2kWtHUcN32rPQxwkxe4LfKgcpEBoHx", tips:["Sostené arriba 1 segundo."] },
+        { ref:"118", name:"Extensiones en polea c/ barra", stat:"3x15", video:"1kvJ3O2imzpgdimn6bCp90Zd159-lT0kN", tips:["El codo no se mueve y se mantiene alineado al hombro. Se mueve solo el antebrazo, con esfuerzo del tríceps."] }
       ]},
       { key:"aero", title:"Aeróbico", exercises:[
         { name:"Continuo — trote liviano", stat:"10'", tips:[] }
@@ -524,18 +552,18 @@ const DAYS = [
     focus:"Cerramos la semana con full body y zona media. El abdomen siempre empujando hacia la columna.",
     blocks:[
       { key:"cal", title:"Entrada en calor", exercises:[
-        { ref:"3", name:"Empujo al cielo", stat:"3x15''", tips:["Símil a los de empuje, pero acá pensá que debajo del ombligo hay un cigarrillo prendido: si apoyás la panza te quema."] },
-        { ref:"5", name:"Superman isométrico", stat:"3x10'' c/lado", tips:["Cuidá que el abdomen esté empujando hacia la columna, como venimos trabajando."] },
-        { ref:"9", name:"Plancha alta isométrica (brazos extendidos)", stat:"3x15''", tips:["Cuidá que el abdomen esté empujando hacia la columna, como venimos trabajando."] }
+        { ref:"3", name:"Empujo al cielo", stat:"3x15''", video:"1BLygc6lc4o-oxV3LCF63_-S1sHs4Cp8q", tips:["Símil a los de empuje, pero acá pensá que debajo del ombligo hay un cigarrillo prendido: si apoyás la panza te quema."] },
+        { ref:"5", name:"Superman isométrico", stat:"3x10'' c/lado", ss:"d3-a", video:"1b48OIpbKvF9G70OE9xb_0tcnsGaJ5xHQ", tips:["Cuidá que el abdomen esté empujando hacia la columna, como venimos trabajando."] },
+        { ref:"9", name:"Plancha alta isométrica (brazos extendidos)", stat:"3x15''", ss:"d3-a", video:"1GOwwUVGJoW0-b9V4UuEsFeLvQ8D1TOQl", tips:["Cuidá que el abdomen esté empujando hacia la columna, como venimos trabajando."] }
       ]},
       { key:"work", title:"Trabajo del día", meta:"Full body", exercises:[
-        { ref:"183", name:"Prensa", stat:"3x10", tips:[] },
-        { ref:"82", name:"Tirones al pecho en polea", stat:"3x15·12·10", tips:["Aumentá la carga a medida que disminuyen las repeticiones."] },
-        { ref:"236", name:"Plancha alta + toco hombro", stat:"3x10", tips:["Son 5 toques con cada brazo."] },
-        { ref:"111", name:"Martillo con mancuernas", stat:"3x10 c/lado", tips:[] },
-        { ref:"97", name:"Vuelos laterales", stat:"3x10", tips:[] },
-        { ref:"121", name:"Francés tras nuca a 1 brazo", stat:"3x8 c/lado", tips:[] },
-        { ref:"168", name:"Flexión de isquios en camilla delantera a 1 pierna", stat:"3x10", tips:["Quizás tengas una máquina para este ejercicio: usala si es buena."] }
+        { ref:"183", name:"Prensa", stat:"3x10", video:"1V5eX0fRaQ5TAvbloZA6odk-QHItAhgkH", tips:[] },
+        { ref:"82", name:"Tirones al pecho en polea", stat:"3x15·12·10", video:"1DroiD-SxGVisThD-NvA3riJfA1560sQM", tips:["Aumentá la carga a medida que disminuyen las repeticiones."] },
+        { ref:"236", name:"Plancha alta + toco hombro", stat:"3x10", video:"140rpj84ksBCFHJANRSaQZBfYu8SerqBe", tips:["Son 5 toques con cada brazo."] },
+        { ref:"111", name:"Martillo con mancuernas", stat:"3x10 c/lado", ss:"d3-b", video:"1wPQ6gWgTo4mz7Mnr3wSwhp9euXCRZABI", tips:[] },
+        { ref:"97", name:"Vuelos laterales", stat:"3x10", ss:"d3-b", video:"1KzBVpClsqpiKSpZHFg-yhyICTYnGU8gp", tips:[] },
+        { ref:"121", name:"Francés tras nuca a 1 brazo", stat:"3x8 c/lado", video:"1v8hlywk_fty5SHUoXTaTir1bfdl622zU", tips:[] },
+        { ref:"168", name:"Flexión de isquios en camilla delantera a 1 pierna", stat:"3x10", video:"1RvrmUjmAK_mUIg0ffaV4DZIDjDFkCeGo", tips:["Quizás tengas una máquina para este ejercicio: usala si es buena."] }
       ]},
       { key:"aero", title:"Aeróbico", exercises:[
         { name:"Continuo — caminata inclinada", stat:"15'", tips:[] }
@@ -618,6 +646,7 @@ function renderDay(){
         <h2 class="block__title">${block.title}</h2>
         ${block.meta ? `<span class="block__meta">${block.meta}</span>` : ""}
       </div>`;
+    let ssBox = null, ssKey = null, ssPos = 0;
     block.exercises.forEach((ex,i) => {
       const id = exId(day.id, block.key, i);
       const done = isDone(id);
@@ -632,13 +661,32 @@ function renderDay(){
                    onerror="this.closest('.thumb').classList.add('no-img')">
               <span class="thumb__play"><span><svg viewBox="0 0 12 12"><polygon points="2,1 11,6 2,11"></polygon></svg></span></span>
             </button>` : "";
+
+      // ¿Arranca o continúa una superserie?
+      if(ex.ss){
+        if(ex.ss !== ssKey){
+          ssKey = ex.ss; ssPos = 0;
+          ssBox = document.createElement("div");
+          ssBox.className = "ss";
+          ssBox.innerHTML = `
+            <div class="ss__head">
+              <span class="ss__badge">Superserie</span>
+              <span class="ss__hint">Uno seguido del otro, sin descanso en el medio</span>
+            </div>`;
+          sec.appendChild(ssBox);
+        }
+        ssPos++;
+        card.classList.add("ex--ss");
+        card.dataset.ssPos = ssPos;
+      } else { ssBox = null; ssKey = null; }
+
       card.innerHTML = `
         <div class="ex__top${vid ? " has-video":""}">
           <button class="check" role="checkbox" aria-checked="${done}" aria-label="Marcar ${ex.name} como hecho" data-check="${id}">
             <svg viewBox="0 0 24 24"><polyline points="4 12 10 18 20 6"></polyline></svg>
           </button>
           <div class="ex__body">
-            <div class="ex__name">${ex.name}</div>
+            <div class="ex__name">${ex.ss ? `<span class="ss__ord">${ssPos}º</span>` : ""}${ex.name}</div>
             <div class="ex__tags">
               <span class="stat">${ex.stat}</span>
               ${ex.ref ? `<span class="ref" title="N.º de ejercicio">Nº ${ex.ref}</span>` : ""}
@@ -651,7 +699,20 @@ function renderDay(){
           ${thumbHTML}
         </div>
         ${hasTips ? `<div class="tip" id="tip-${id}">${ex.tips.map(t=>`<p>${t}</p>`).join("")}</div>` : ""}`;
-      sec.appendChild(card);
+
+      if(ssBox){
+        ssBox.appendChild(card);
+        // El descanso va recién al terminar el par
+        const next = block.exercises[i+1];
+        if(!next || next.ss !== ex.ss){
+          const foot = document.createElement("p");
+          foot.className = "ss__foot";
+          foot.innerHTML = `<span class="dot"></span> Recién acá descansás 1'30''–2'`;
+          ssBox.appendChild(foot);
+        }
+      } else {
+        sec.appendChild(card);
+      }
     });
     dayContent.appendChild(sec);
   });
@@ -714,14 +775,28 @@ function openVideo(id, name){
   vframe.src = `https://drive.google.com/file/d/${id}/preview`;
   vmodal.classList.add("is-open");
   document.body.style.overflow = "hidden";
+  // Pantalla completa nativa cuando el navegador lo permite (en iOS queda el modo inmersivo del modal)
+  try{
+    const req = vmodal.requestFullscreen || vmodal.webkitRequestFullscreen || vmodal.msRequestFullscreen;
+    if(req){ const p = req.call(vmodal); if(p && p.catch) p.catch(()=>{}); }
+  }catch(e){}
 }
 function closeVideo(){
+  try{
+    if(document.fullscreenElement || document.webkitFullscreenElement){
+      const exit = document.exitFullscreen || document.webkitExitFullscreen;
+      if(exit){ const p = exit.call(document); if(p && p.catch) p.catch(()=>{}); }
+    }
+  }catch(e){}
   vmodal.classList.remove("is-open");
   vframe.src = "";
   document.body.style.overflow = "";
 }
+// Si sale de pantalla completa con el gesto del sistema, cerramos el reproductor
+document.addEventListener("fullscreenchange", ()=>{
+  if(!document.fullscreenElement && vmodal.classList.contains("is-open")) closeVideo();
+});
 document.getElementById("vmodalClose").addEventListener("click", closeVideo);
-vmodal.addEventListener("click", e => { if(e.target === vmodal) closeVideo(); });
 document.addEventListener("keydown", e => {
   if(e.key !== "Escape") return;
   if(vmodal.classList.contains("is-open")) closeVideo();

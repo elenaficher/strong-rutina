@@ -294,6 +294,170 @@
     font-size:12.5px;color:#5c5d57;
   }
 
+  /* ---------- Cambio de sección ---------- */
+  .switch{
+    display:flex;gap:6px;background:#DEDCD3;padding:5px;border-radius:12px;
+    margin:16px 0 0;border:1.5px solid var(--line);
+  }
+  .switch__btn{
+    flex:1;padding:10px 8px;border-radius:9px;
+    font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:14px;
+    letter-spacing:.1em;text-transform:uppercase;color:#63645e;
+    transition:background .15s,color .15s;
+  }
+  .switch__btn[aria-selected="true"]{background:var(--ink);color:#fff}
+
+  /* ---------- Alimentación ---------- */
+  .disclaimer{
+    background:var(--ink);color:#fff;border-radius:12px;
+    padding:14px 15px;margin:16px 0 0;font-size:13.5px;
+  }
+  .disclaimer strong{color:var(--accent)}
+  .disclaimer p{margin:0}
+  .disclaimer p + p{margin-top:8px;color:rgba(255,255,255,.75)}
+
+  .meal{
+    background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);margin-bottom:9px;overflow:hidden;
+  }
+  .meal > summary{
+    list-style:none;cursor:pointer;padding:13px 14px;
+    display:flex;align-items:center;gap:11px;
+  }
+  .meal > summary::-webkit-details-marker{display:none}
+  .meal__n{
+    flex:none;font-family:"Anton",sans-serif;font-size:13px;letter-spacing:.04em;
+    color:#fff;background:var(--ink);width:26px;height:26px;border-radius:7px;
+    display:grid;place-items:center;
+  }
+  .meal__name{
+    flex:1;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:19px;
+    line-height:1.1;min-width:0;
+  }
+  .meal__chev{flex:none;color:var(--muted);font-size:13px;transition:transform .2s}
+  .meal[open] .meal__chev{transform:rotate(180deg)}
+  .meal__body{padding:2px 14px 15px;font-size:14px;color:#43443f}
+  .meal__body > p{margin:0 0 9px}
+
+  .flag{
+    flex:none;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:10.5px;
+    letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;border-radius:5px;
+    background:#E3E1D8;color:#5c5d57;border:1px solid var(--line-strong);white-space:nowrap;
+  }
+  .flag--must{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .flag--train{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+  .stack{list-style:none;padding:0;margin:0}
+  .stack li{position:relative;padding:7px 0 7px 20px}
+  .stack li + li{border-top:1px dashed var(--line-strong)}
+  .stack li:first-child{padding-top:2px}
+  .stack li + li::before{
+    content:"+";position:absolute;left:1px;top:7px;
+    font-family:"Anton",sans-serif;font-size:13px;color:var(--accent);
+  }
+  .stack small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+
+  .orsep{
+    display:flex;align-items:center;gap:8px;margin:11px 0;
+    font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:11.5px;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+  }
+  .orsep::before,.orsep::after{content:"";height:1px;background:var(--line-strong);flex:1}
+
+  .vars{display:flex;gap:6px;margin:2px 0 12px}
+  .var-btn{
+    flex:1;border:1.5px solid var(--line-strong);border-radius:9px;padding:8px 4px;
+    font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:12.5px;
+    letter-spacing:.05em;text-transform:uppercase;transition:background .12s,border-color .12s,color .12s;
+  }
+  .var-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  .varpane{display:none}
+  .varpane.is-on{display:block}
+
+  .tmark{
+    display:flex;align-items:center;gap:11px;margin:9px 0;padding:13px 14px;
+    border-radius:var(--radius);background:var(--ink);color:#fff;
+  }
+  .tmark__t{
+    font-family:"Anton",sans-serif;font-size:16px;letter-spacing:.05em;text-transform:uppercase;
+  }
+  .tmark__s{font-size:12.5px;color:rgba(255,255,255,.6);margin-left:auto;text-align:right}
+
+  .note-inline{
+    margin:10px 0 0;padding:10px 12px;background:#E9E7DE;border-radius:10px;
+    font-size:13px;color:#4d4e48;
+  }
+  .note-inline b{color:var(--ink)}
+
+  .yn{display:grid;gap:9px;grid-template-columns:1fr}
+  @media(min-width:560px){.yn{grid-template-columns:1fr 1fr}}
+  .yn__col{
+    background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);
+    padding:13px 14px;box-shadow:var(--shadow);
+  }
+  .yn__t{
+    font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:15px;
+    letter-spacing:.08em;text-transform:uppercase;
+    margin-bottom:9px;padding-bottom:8px;border-bottom:2px solid var(--line-strong);
+  }
+  .yn--ok .yn__t{border-color:var(--done);color:var(--done)}
+  .yn--no .yn__t{border-color:var(--accent);color:var(--accent-deep)}
+  .yn--treat{grid-column:1/-1}
+  .yn--treat .yn__t{border-color:var(--ink)}
+  .yn ul{margin:0;padding-left:18px;font-size:13.5px;color:#43443f}
+  .yn li{margin-bottom:5px}
+  .yn li:last-child{margin-bottom:0}
+  .yn li b{color:var(--ink)}
+
+  .rule{
+    background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);
+    padding:13px 14px;margin-bottom:9px;box-shadow:var(--shadow);
+  }
+  .rule__t{
+    font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:16px;
+    letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px;
+  }
+  .rule p{margin:0;font-size:13.5px;color:#43443f}
+  .rule p + p{margin-top:8px}
+  .rule ul{margin:8px 0 0;padding-left:18px;font-size:13.5px;color:#43443f}
+  .rule li{margin-bottom:5px}
+  .rule li:last-child{margin-bottom:0}
+  .macro{display:grid;gap:8px;grid-template-columns:1fr;margin-top:4px}
+  @media(min-width:480px){.macro{grid-template-columns:1fr 1fr}}
+  .macro__box{border:1.5px solid var(--line-strong);border-radius:11px;padding:11px 12px}
+  .macro__w{
+    font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:12px;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:5px;
+  }
+  .macro__v{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:16px;line-height:1.2}
+  .figure{
+    font-family:"Anton",sans-serif;font-size:26px;color:var(--accent);
+    letter-spacing:.02em;line-height:1;
+  }
+
+  .notice{
+    border:1.5px solid var(--accent);background:#FBE9E5;border-radius:12px;
+    padding:13px 14px;margin-bottom:11px;font-size:13.5px;color:#3f3a38;
+  }
+  .notice b{color:var(--accent-deep)}
+  .notice p{margin:0}
+  .notice p + p{margin-top:7px}
+
+  .letter{
+    background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);overflow:hidden;
+  }
+  .letter > summary{
+    list-style:none;cursor:pointer;padding:14px;display:flex;align-items:center;gap:11px;
+  }
+  .letter > summary::-webkit-details-marker{display:none}
+  .letter__body{padding:0 16px 18px;font-size:14px;color:#3a3b36}
+  .letter__body p{margin:0 0 11px}
+  .sig{
+    font-family:"Anton",sans-serif;font-size:18px;letter-spacing:.05em;
+    margin-top:14px !important;color:var(--ink);
+  }
+
   /* ---------- Coach notes drawer ---------- */
   .scrim{
     position:fixed;inset:0;background:rgba(23,24,28,.5);opacity:0;visibility:hidden;
@@ -410,6 +574,12 @@
 </header>
 
 <main class="wrap">
+  <nav class="switch" id="switch" role="tablist" aria-label="Secciones">
+    <button class="switch__btn" role="tab" data-view="train" aria-selected="true">Entrenamiento</button>
+    <button class="switch__btn" role="tab" data-view="food" aria-selected="false">Alimentación</button>
+  </nav>
+
+<div id="viewTrain">
   <nav class="days" id="dayTabs" role="tablist" aria-label="Días de entrenamiento"></nav>
 
   <section class="hero" aria-live="polite">
@@ -431,6 +601,379 @@
   <div id="dayContent"></div>
 
   <p class="foot">Trabajá despacio · Respirá · Hidratate con agua mineral</p>
+</div><!-- /viewTrain -->
+
+<div id="viewFood" hidden>
+  <section class="hero">
+    <p class="hero__eyebrow">Alineación de criterios</p>
+    <h1 class="hero__title">Alimentación</h1>
+    <div class="disclaimer">
+      <p><strong>Ojo:</strong> Hermann es entrenador, no nutricionista. Esto es su perspectiva, basada en su experiencia y en observar cómo responde tu cuerpo al entrenamiento.</p>
+      <p>Él mismo recomienda hacerte estudios clínicos generales y, más adelante, una consulta con un nutricionista alineado al deporte para lo más puntual.</p>
+    </div>
+  </section>
+
+  <!-- 1. El día en orden -->
+  <section class="block">
+    <div class="block__head">
+      <span class="block__idx">1</span>
+      <h2 class="block__title">El día en orden</h2>
+      <span class="block__meta">Cada 3–4 h</span>
+    </div>
+
+    <details class="meal">
+      <summary>
+        <span class="meal__n">1</span>
+        <span class="meal__name">Desayuno</span>
+        <span class="meal__chev">▼</span>
+      </summary>
+      <div class="meal__body">
+        <p>Alterná entre las tres opciones para que el cuerpo vaya absorbiendo distintos nutrientes.</p>
+        <div class="vars" role="group" aria-label="Opciones de desayuno">
+          <button class="var-btn" data-var="des" data-pane="des1" aria-pressed="true">Clásico</button>
+          <button class="var-btn" data-var="des" data-pane="des2" aria-pressed="false">Tortilla</button>
+          <button class="var-btn" data-var="des" data-pane="des3" aria-pressed="false">Pancakes</button>
+        </div>
+
+        <div class="varpane is-on" id="des1">
+          <ul class="stack">
+            <li>1 infusión: café solo, té verde, rojo o matcha (otros tés también van)
+              <small>El mate va mejor a media mañana, pero puede ir acá. Yerba orgánica o La Merced suave.</small></li>
+            <li>1 cítrico con vitamina C: naranja, pomelo o limón</li>
+            <li>2 rodajas de pan <small>Sin gluten en lo posible, o con buenas harinas. Alternativa: 3 galletas de arroz.</small></li>
+            <li>3 claras</li>
+          </ul>
+        </div>
+
+        <div class="varpane" id="des2">
+          <p><b>Tortilla de avena.</b> Si no la sabés hacer, Hermann te enseña — es muy fácil.</p>
+          <ul class="stack">
+            <li>1 huevo entero + 2 claras</li>
+            <li>1/2 taza de avena (~40 g)</li>
+            <li>Canela en polvo (pizca), cúrcuma (pizca), pimienta negra (pizca)</li>
+            <li>Cacao (1 cucharadita, opcional), coco rallado (2 cucharaditas), extracto de vainilla</li>
+            <li>Ralladura de cáscara de limón o naranja, a gusto</li>
+          </ul>
+          <p class="note-inline"><b>Arriba:</b> mantequilla de maní sin azúcar y fruta (kiwi, arándanos, manzana, frutillas, banana) o miel orgánica.</p>
+        </div>
+
+        <div class="varpane" id="des3">
+          <p><b>Pancakes.</b> Licuás todo junto.</p>
+          <ul class="stack">
+            <li>1 banana chica</li>
+            <li>1 huevo entero + 2 claras</li>
+            <li>1/2 taza de avena (~40 g)</li>
+            <li>Canela (pizca), cúrcuma (pizca), pimienta negra (pizca)</li>
+            <li>Cacao (1 cucharadita, opcional), coco rallado (2 cucharaditas), extracto de vainilla</li>
+          </ul>
+        </div>
+
+        <p class="note-inline"><b>No tires las yemas:</b> te sirven para hacer flan para el finde.</p>
+      </div>
+    </details>
+
+    <details class="meal">
+      <summary>
+        <span class="meal__n">2</span>
+        <span class="meal__name">Colación</span>
+        <span class="flag">Opcional</span>
+        <span class="meal__chev">▼</span>
+      </summary>
+      <div class="meal__body">
+        <p>Quizás no la necesites al principio. También podés correrla a media mañana.</p>
+        <ul class="stack">
+          <li>1 té verde, mate o café</li>
+          <li>1 omelet + 2 fetas de queso port salut light
+            <small>Alternativas: 1 feta de jamón · 2 galletas de arroz</small></li>
+          <li>Palta, tomate o queso port salut (común o light)</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="meal">
+      <summary>
+        <span class="meal__n">3</span>
+        <span class="meal__name">Almuerzo</span>
+        <span class="meal__chev">▼</span>
+      </summary>
+      <div class="meal__body">
+        <ul class="stack">
+          <li><b>Proteína:</b> pollo, pescado, carne roja o cerdo
+            <small>Las carnes rojas y el cerdo, con moderación y mejor durante el día.</small></li>
+          <li>Verduras crudas o cocidas</li>
+          <li>1 cucharada sopera de aceite de oliva <small>Esto es clave.</small></li>
+        </ul>
+        <p class="note-inline"><b>Legumbres y carbohidratos:</b> mirá la regla de las 2 veces por semana más abajo.</p>
+        <p class="note-inline"><b>¿Te quedaste con hambre?</b> Repetí verduras y un poco más de carne. Arroz no.</p>
+      </div>
+    </details>
+
+    <details class="meal">
+      <summary>
+        <span class="meal__n">4</span>
+        <span class="meal__name">Merienda</span>
+        <span class="meal__chev">▼</span>
+      </summary>
+      <div class="meal__body">
+        <ul class="stack">
+          <li>1 yogur natural o griego con granola sin azúcar</li>
+          <li>1 infusión</li>
+          <li>5 nueces o almendras <small>Activadas — ver Preparaciones.</small></li>
+        </ul>
+        <p class="note-inline">Podés sumar una fruta, dependiendo de cómo haya sido el desayuno.</p>
+      </div>
+    </details>
+
+    <div class="tmark">
+      <span class="tmark__t">Entrenamiento</span>
+      <span class="tmark__s">Hidratate mientras entrenás</span>
+    </div>
+
+    <details class="meal">
+      <summary>
+        <span class="meal__n">5</span>
+        <span class="meal__name">Post-training</span>
+        <span class="flag flag--must">Sí o sí</span>
+        <span class="meal__chev">▼</span>
+      </summary>
+      <div class="meal__body">
+        <p>Solo los días que entrenás, pero esos días no se saltea.</p>
+        <ul class="stack">
+          <li>1 batido de proteína <small>Con agua, no con leche.</small></li>
+          <li>1 banana</li>
+          <li>1 cucharadita de miel</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="meal">
+      <summary>
+        <span class="meal__n">6</span>
+        <span class="meal__name">Cena</span>
+        <span class="meal__chev">▼</span>
+      </summary>
+      <div class="meal__body">
+        <ul class="stack">
+          <li><b>Proteína:</b> pollo, pescado o carne</li>
+          <li>Verduras crudas o cocidas</li>
+          <li>1 cucharada de aceite de oliva</li>
+        </ul>
+        <p class="note-inline"><b>De noche, evitá</b> carnes rojas, arroz, papa, fideos, harinas y lácteos. La mayor parte de los días — si alguna vez caen, no pasa nada.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- 2. Reglas del día a día -->
+  <section class="block">
+    <div class="block__head">
+      <span class="block__idx">2</span>
+      <h2 class="block__title">Reglas del día a día</h2>
+    </div>
+
+    <div class="rule">
+      <h3 class="rule__t">Timing de los macros</h3>
+      <div class="macro">
+        <div class="macro__box">
+          <div class="macro__w">Antes de entrenar</div>
+          <div class="macro__v">Grasas + carbohidratos + proteína</div>
+        </div>
+        <div class="macro__box">
+          <div class="macro__w">Después de entrenar</div>
+          <div class="macro__v">Proteína + carbohidratos</div>
+        </div>
+      </div>
+      <p style="margin-top:10px">Tu energía sale de los carbos y las grasas: si no las consumís, no rendís. La proteína reconstruye el músculo y los carbos lo recargan.</p>
+      <p><b>Por eso no conviene excederse con la proteína:</b> no es fuente de energía sino de estructura. Si no le das energía al cuerpo, la va a tomar de ahí, y no es buena idea.</p>
+    </div>
+
+    <div class="rule">
+      <h3 class="rule__t">Frecuencia</h3>
+      <p><span class="figure">4 a 5</span> comidas por día, cada 3–4 horas aproximadamente.</p>
+      <p>Todo light o reducido en azúcar y grasas no buscadas, cuidando las cantidades de carbohidratos. Esto agiliza el metabolismo, ayuda a construir músculo, evita rebotes de peso y evita que pases hambre.</p>
+    </div>
+
+    <div class="rule">
+      <h3 class="rule__t">Legumbres y carbohidratos</h3>
+      <p><span class="figure">2×</span> por semana <b>en total</b> cada grupo, no por comida.</p>
+      <ul>
+        <li><b>Legumbres:</b> lentejas, garbanzos, porotos. Remojadas con anticipación para evitar inflamaciones.</li>
+        <li><b>Carbohidratos:</b> arroz integral o yamaní, papa o batata. Los días que entrenás.</li>
+      </ul>
+      <p style="margin-top:8px">No te pases con las cantidades. Van viendo cómo lo asimila el cuerpo y ajustan.</p>
+    </div>
+
+    <div class="rule">
+      <h3 class="rule__t">Hidratación</h3>
+      <p><span class="figure">2 L</span> mínimo de agua mineral por día, más lo que tomes entrenando.</p>
+      <ul>
+        <li><b>El mate no cuenta</b> como agua. Los litros son de agua.</li>
+        <li>Soda con limón, naranja exprimida o pomelo. Podés sumarle jengibre o menta.</li>
+        <li>La gaseosa te deshidrata igual o peor que el alcohol.</li>
+        <li>Después de las 19 h, bajá el consumo de líquido y evitá infusiones, así no te interrumpe el sueño.</li>
+      </ul>
+    </div>
+
+    <div class="rule">
+      <h3 class="rule__t">Findes</h3>
+      <p><span class="figure">2</span> comidas permitidas por fin de semana. No un día entero: eso es mucho.</p>
+      <p><b>Ejemplos:</b> una colación y la cena del sábado. O el almuerzo del sábado y la cena del domingo.</p>
+      <p>Tartas, pastas, milanesas, empanadas, pizza, lo que quieras — en lo posible casero y cuidando cantidades. Hamburguesa casera con queso light en vez de cheddar, lechuga, tomate, pan casero.</p>
+      <p class="note-inline"><b>Hacelo, es importante.</b> Son 5 días hábiles contra 2 del finde: el cuerpo se acostumbra a lo que le marcás durante la semana.</p>
+    </div>
+
+    <div class="rule">
+      <h3 class="rule__t">Alcohol</h3>
+      <p>Lo menos posible. Y si tomás, no mezcles tipos de alcohol ni combinaciones.</p>
+    </div>
+  </section>
+
+  <!-- 3. Sí / No / Antojos -->
+  <section class="block">
+    <div class="block__head">
+      <span class="block__idx">3</span>
+      <h2 class="block__title">Sí, no y antojos</h2>
+    </div>
+    <div class="yn">
+      <div class="yn__col yn--ok">
+        <h3 class="yn__t">✓ Priorizá</h3>
+        <ul>
+          <li><b>Para cocinar:</b> aceite de oliva o de coco extra virgen. Manteca en menor medida.</li>
+          <li><b>Ensaladas:</b> aceite de oliva, vinagre (de manzana preferentemente, o de alcohol), aceto cuidando la cantidad.</li>
+          <li><b>Especias:</b> cúrcuma, orégano, pimienta negra, sal marina o del Himalaya.</li>
+          <li><b>Para endulzar:</b> extracto de vainilla, coco rallado, cacao amargo, stevia en hoja, canela, miel orgánica.</li>
+          <li><b>Para tomar:</b> agua mineral y soda.</li>
+        </ul>
+      </div>
+      <div class="yn__col yn--no">
+        <h3 class="yn__t">✕ Evitá</h3>
+        <ul>
+          <li>Frituras y aderezos</li>
+          <li>Gaseosas — <b>todas</b>: light, zero y comunes</li>
+          <li>Alcohol</li>
+          <li>Aceites de semillas, maíz y girasol. Margarinas.</li>
+          <li>Edulcorantes</li>
+          <li>Azúcar refinada</li>
+          <li>Ultraprocesados: galletitas dulces, facturas, snacks</li>
+          <li>Sal común de mesa</li>
+          <li>Lácteos, gaseosas y procesados en general: que sean ocasionales</li>
+        </ul>
+      </div>
+      <div class="yn__col yn--treat">
+        <h3 class="yn__t">◆ Antojos permitidos</h3>
+        <ul>
+          <li>Gelatina</li>
+          <li>Chocolate amargo, 70% o más y sin azúcar</li>
+          <li>Pasta de maní sin azúcar</li>
+          <li>Frutillas o un puñado de arándanos</li>
+        </ul>
+        <p style="margin:9px 0 0;font-size:13px;color:var(--muted)">Sin excederte en las cantidades y, en lo posible, sin mezclarlos entre sí.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Preparaciones -->
+  <section class="block">
+    <div class="block__head">
+      <span class="block__idx">4</span>
+      <h2 class="block__title">Preparaciones</h2>
+      <span class="block__meta">Se hacen una vez</span>
+    </div>
+
+    <div class="rule">
+      <h3 class="rule__t">Activar frutos secos</h3>
+      <p><b>Almendras y nueces:</b> en un tupper o vaso, remojadas 6 a 12 h en agua con unas gotitas de vinagre y una pizca de sal.</p>
+      <p class="note-inline"><b>Tip:</b> prepará un recipiente un día de la semana y andá comiendo de ahí, para no volverte loca.</p>
+    </div>
+
+    <div class="rule">
+      <h3 class="rule__t">Activar chía</h3>
+      <p>5 cucharaditas de chía en un recipiente con agua. Revolvé bien para que todas las semillas queden en contacto con el líquido y dejá reposar 10 a 15 minutos, hasta que se forme un gel.</p>
+      <p>Va al yogur, licuados, cereales, pancakes — lo que quieras. Se guarda en la heladera. Con <b>1 cucharadita por día</b> alcanza.</p>
+    </div>
+
+    <div class="rule">
+      <h3 class="rule__t">¿Por qué activarlos?</h3>
+      <p>Porque así podés absorber todos sus nutrientes.</p>
+    </div>
+  </section>
+
+  <!-- 5. Sol, naturaleza y animales -->
+  <section class="block">
+    <div class="block__head">
+      <span class="block__idx">5</span>
+      <h2 class="block__title">Sol, naturaleza y animales</h2>
+    </div>
+    <div class="rule">
+      <p><b>Sol:</b> todos los días en lo posible, de manera consciente — evitando las horas en que puede dañar la piel. Al menos <b>15 a 20 minutos</b> en manos y pies. Sobre todo en invierno.</p>
+      <p><b>Suelo:</b> contacto descalza para reducir inflamaciones, intercambiar energía y relajarte.</p>
+      <p><b>Animales:</b> siempre que se pueda. Su vibración es mucho mayor a la nuestra.</p>
+    </div>
+  </section>
+
+  <!-- 6. Suplementación -->
+  <section class="block">
+    <div class="block__head">
+      <span class="block__idx">6</span>
+      <h2 class="block__title">Suplementación sugerida</h2>
+    </div>
+    <div class="notice">
+      <p><b>Todavía no arranques con esto.</b> Hermann los menciona para que los tengas en tu lista de favoritos — no significa que debas consumirlos por ahora.</p>
+      <p>Cuando llegue el momento, lo consultan también con el gastroenterólogo.</p>
+    </div>
+
+    <div class="rule">
+      <h3 class="rule__t">Proteína aislada (whey)</h3>
+      <p>1 scoop después de entrenar, <b>con agua, no con leche</b>, acompañado de la fruta.</p>
+      <p><b>Marcas sugeridas</b> por precio y calidad: Xtrenght, Gold Nutrition, Star Nutrition, Gentech, Ena, Ultratech, Ultimate Nutrition, HTN.</p>
+    </div>
+
+    <div class="rule">
+      <h3 class="rule__t">Creatina</h3>
+      <p>Monohidrato de creatina, <b>5 a 10 g</b>, en el post-entreno — después de entrenar.</p>
+      <p>Se toma todos los días, entrenes o no. Los días que no entrenás podés tomarla a la mañana así no te olvidás.</p>
+    </div>
+
+    <div class="rule">
+      <h3 class="rule__t">Vitaminas y minerales</h3>
+      <p>Vitamina C, vitamina D y magnesio.</p>
+    </div>
+  </section>
+
+  <!-- 7. La carta -->
+  <section class="block">
+    <div class="block__head">
+      <span class="block__idx">7</span>
+      <h2 class="block__title">La carta de Hermann</h2>
+      <span class="block__meta">El porqué de todo</span>
+    </div>
+    <details class="letter">
+      <summary>
+        <span class="meal__name">Leer completa</span>
+        <span class="meal__chev">▼</span>
+      </summary>
+      <div class="letter__body">
+        <p>Bienvenida al Team! Me quedé tranquilo con que venís haciendo las cosas muy bien, solo debemos ajustar algunos detalles.</p>
+        <p>Te comparto este archivo para tener una base que nos permita unificar criterios. Lo importante es que entiendas lo que hay que hacer y luego hacerlo. Yo te voy a dar mi perspectiva con respecto a la alimentación general y a la que te sugiero que te acomodes.</p>
+        <p>Como sabés soy entrenador, no nutricionista. Partiendo de esa base te voy a sugerir siempre lo mejor para vos en función de mi experiencia y a través de la observación externa de tu cuerpo y de los resultados de mi campo, como ser resistencia muscular, cardiovascular, fuerza, hipertrofia, rendimiento deportivo general, entre otros… Ahí me voy a dar cuenta si tu alimentación está acompañando el entrenamiento o lo está limitando.</p>
+        <p>Por supuesto siempre recomiendo hacerse estudios clínicos generales para monitorear que los resultados sean adecuados y se cuente con buena salud. Una futura consulta con un nutricionista alineado al deporte podría ser muy fructífera a la hora de trabajar sobre cuestiones muy puntuales.</p>
+        <p>Por ahora solo vamos a ordenar un poco las comidas, brindaremos calidad y jugaremos con su frecuencia de ingestas.</p>
+        <p>Considero que no hay planes nutricionales o dietas generales aplicables para todos por igual. Cada persona es diferente y requiere distintos valores nutricionales, pero también te puedo decir que se puede establecer la cantidad de calorías aproximadas generales a través de fórmulas y en función de eso buscar déficit o superávit calóricos orientados a algún objetivo.</p>
+        <p>Vamos a cambiar hábitos y afianzar otros para que su efecto sea el mejor. Suficiente que acordemos en que el mayor consumo de lípidos (grasas) debe estar antes del entrenamiento, junto con los carbohidratos y las proteínas. Luego del mismo, priorices la proteína y los carbohidratos.</p>
+        <p>Tu energía va a estar a cargo de los carbos y las grasas, por ende, tenés que consumirlas para poder rendir en el entrenamiento. De la reconstrucción del músculo se encargan las proteínas y de la recarga de ellos mismos los carbohidratos. Por eso no debemos excedernos en proteínas porque no son fuente de energía sino de estructura, pero, si no le damos energía al cuerpo las va a tomar y las utilizará con ese fin. No es una buena idea.</p>
+        <p>Volviendo al tema dietas… todo lo que cueste mantenerse en el tiempo yo no lo recomiendo. Las dietas restrictivas suelen generar rebotes, mi intención es que se adopten hábitos saludables para toda la vida. Que existan permitidos y placeres que aplicados de manera inteligente no contrarresten todo el trabajo que hacés a diario.</p>
+        <p>La idea es que esta estructura la cumplas durante la semana y los findes puedas relajarte un poco. Intentá no descarrilarte todo un día entero o todo el finde porque es mucho, pero sí elegí 2 comidas del fin de semana y comé lo que quieras. El secreto está en la calidad de lo que consumís y muchas veces en la cantidad. Podés comer pizza, pero en lo posible casera. Podés comer hamburguesas pero caseras con queso light no cheddar, con lechuga y tomate, pan casero, por ejemplo. De a poco, el cuerpo se va acostumbrando a lo que vos le marcás durante la semana, ya que son 5 días hábiles contra 2 del finde.</p>
+        <p>Con respecto al alcohol, tomá lo menos posible e intentá no mezclar los tipos de alcohol o las combinaciones. Todo lo que puedas consumir tanto gaseosas, lácteos, edulcorantes y alimentos procesados, intentá evitarlos y que sean ocasionales.</p>
+        <p>Por último, esto es solo una orientación de la cantidad de comidas que podrías consumir; después es solo una sugerencia para que en general tengas equilibrados los 3 nutrientes que deberían tener casi todas las comidas (porque también va a depender del momento del training que expliqué más arriba). Veremos si así vamos bien, sino iremos modificando.</p>
+        <p>Pasos cortos pero firmes aseguran un buen trayecto. Esto no es una carrera, es un aprendizaje que te queda para siempre.</p>
+        <p>Te recomiendo que te imprimas el orden de las comidas y la tengas en la cocina y en el celu también, que la vayas leyendo hasta que ya te acomodes. Todo lo que te haga ruido o consideres que no va con vos, lo charlamos.</p>
+        <p>Buen comienzo! Estoy a tu disposición para lo que necesites.</p>
+        <p class="sig">— Hermann</p>
+      </div>
+    </details>
+  </section>
+
+  <p class="foot">Pasos cortos pero firmes · Esto no es una carrera</p>
+</div><!-- /viewFood -->
 </main>
 
 <!-- Coach notes -->
@@ -879,8 +1422,44 @@ function hideTimer(){ timer.classList.remove("is-open"); fab.style.opacity="1"; 
 fab.addEventListener("click", openTimer);
 closeTimer.addEventListener("click", hideTimer);
 
+/* ---------- Cambio de sección ---------- */
+const viewTrain = document.getElementById("viewTrain");
+const viewFood  = document.getElementById("viewFood");
+const fabEl     = document.getElementById("fabTimer");
+if(!state.view) state.view = "train";
+
+function renderView(){
+  const food = state.view === "food";
+  viewTrain.hidden = food;
+  viewFood.hidden  = !food;
+  document.querySelectorAll("#switch .switch__btn").forEach(b=>{
+    b.setAttribute("aria-selected", (b.dataset.view === state.view) ? "true":"false");
+  });
+  // El temporizador de descanso solo tiene sentido entrenando
+  fabEl.style.display = food ? "none" : "";
+  if(food) hideTimer();
+}
+document.getElementById("switch").addEventListener("click", e=>{
+  const b = e.target.closest("[data-view]"); if(!b) return;
+  state.view = b.dataset.view; store.write(state); renderView();
+  window.scrollTo({top:0, behavior:"smooth"});
+});
+
+/* ---------- Opciones de desayuno ---------- */
+viewFood.addEventListener("click", e=>{
+  const b = e.target.closest(".var-btn"); if(!b) return;
+  const group = b.dataset.var;
+  document.querySelectorAll(`.var-btn[data-var="${group}"]`).forEach(x=>{
+    x.setAttribute("aria-pressed","false");
+    document.getElementById(x.dataset.pane).classList.remove("is-on");
+  });
+  b.setAttribute("aria-pressed","true");
+  document.getElementById(b.dataset.pane).classList.add("is-on");
+});
+
 /* ---------- Init ---------- */
 renderAll();
+renderView();
 paintTimer();
 </script>
 </body>
